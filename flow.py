@@ -1,4 +1,4 @@
-from crewai.flow.flow import Flow, listen, start
+from crewai.flow.flow import Flow, listen, or_, start
 from pydantic import BaseModel
 
 from crews import code_crew, research_crew, review_crew, write_crew
@@ -29,7 +29,7 @@ class ResearchFlow(Flow[FlowState]):
         result = code_crew(self.state.prompt, self.state.research_output).kickoff()
         self.state.code_output = str(result)
 
-    @listen(write, code)
+    @listen(or_(write, code))
     def review(self):
         result = review_crew(
             self.state.prompt,
